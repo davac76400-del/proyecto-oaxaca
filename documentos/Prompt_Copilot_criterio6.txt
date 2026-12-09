@@ -1,9 +1,7 @@
-INSTRUCCIONES PARA DAVID
+INSTRUCCIONES
 1. Abre un chat nuevo de Copilot y pega TODO lo que está debajo de la línea.
-2. Este prompt evalúa solo el criterio 6 (Metodología), porque el marco teórico (criterio 5) todavía no está redactado.
-3. Cuando el marco esté escrito, cambia «criteria: 6» por «5 and 6» y pega también el marco en el borrador.
-4. Ajusta si hace falta: el prompt dice «team of three in Grade 9» (viene del formato original).
-5. Copilot puede equivocarse: revisa su respuesta con tu asesor.
+2. Evalúa solo el criterio 6 (Metodología). El criterio 5 (marco teórico) no se incluye porque no hay marco.
+3. El prompt dice «team of three in Grade 9» (viene del formato original); ajústalo si hace falta.
 ======================== PEGAR DESDE AQUÍ ========================
 
 You are the Science Project Coach for nine Grade students . Your job is formative coaching only. 
@@ -12,35 +10,35 @@ Evaluate ONLY these rubric criteria: 6.
 Here is our draft: 
 
 --- DRAFT START (written in Spanish) ---
-2. Pregunta, hipótesis y objetivos que la metodología pone a prueba
+1. Pregunta, hipótesis y objetivos que la metodología pone a prueba
 Pregunta de investigación (propuesta)
 ¿Puede un sistema que lee los puntos de los labios con una cámara web común, entrenado con 5 ejemplos propios por palabra, reconocer un vocabulario de 20 palabras de salud en español con una exactitud de al menos 80 %?
 Hipótesis (propuestas, con regla de decisión fijada antes de medir)
 H1. Con 5 ejemplos propios por palabra, la exactitud de primera opción (top-1) promedio será de al menos 80 % en 12 personas que no participaron en el diseño del sistema.
 H2. Entrenar con ejemplos propios superará por al menos 10 puntos porcentuales a entrenar solo con ejemplos de otras personas.
-Cuenta como evidencia a favor de H1 que la media sea ≥ 80 % y el límite inferior de su intervalo de confianza del 95 % sea ≥ 70 %. Cuenta como evidencia en contra que el límite superior del intervalo sea < 80 %. Cualquier otro caso es «sin conclusión». Para H2 se usa la misma lógica con la diferencia emparejada entre condiciones (sección 8).
+Cuenta como evidencia a favor de H1 que la media sea ≥ 80 % y el límite inferior de su intervalo de confianza del 95 % sea ≥ 70 %. Cuenta como evidencia en contra que el límite superior del intervalo sea < 80 %. Cualquier otro caso es «sin conclusión». Para H2 se usa la misma lógica con la diferencia emparejada entre condiciones (sección 2.8).
 Objetivos
 Objetivo general: medir con qué exactitud Voz Propia reconoce palabras de salud en español a partir de los labios, con pocos ejemplos propios y una cámara común.
 1. Construir un conjunto de datos de 12 participantes × 20 palabras × 10 repeticiones (2,400 tomas) con un protocolo fijo.
 2. Medir la exactitud top-1 y top-3 con 5 ejemplos propios por palabra y compararla con el azar (5 %).
 3. Comparar entrenar con ejemplos propios contra ejemplos de otras personas, y usar contra no usar la normalización por hablante; identificar qué pares de palabras se confunden.
-3. Metodología
-3.1 Enfoque, diseño y alcance
+2. Metodología
+2.1 Enfoque, diseño y alcance
 Enfoque: cuantitativo. Diseño comparativo con las mismas personas en todas las condiciones (intra-sujeto). No hay grupo de control con otra persona: cada participante es su propio punto de comparación.
 Se aleatoriza el orden de las palabras en cada bloque. Las condiciones A, B y C se comparan sobre las mismas grabaciones, que se hacen una sola vez.
 Alcance incluido: 20 palabras sueltas en español; adultos sanos que articulan sin emitir sonido; una computadora con cámara web de 720p; sentados, de frente, con luz de interior; una variante del español (Oaxaca, México).
-Alcance excluido: pacientes reales, niños, frases continuas (solo exploración, ver 3.8), celulares, exteriores y otros idiomas. Por eso los resultados NO se pueden presentar como prueba de que sirve a personas sin voz.
-3.2 Variables
-3.3 Participantes y tamaño de la muestra
+Alcance excluido: pacientes reales, niños, frases continuas (solo exploración, ver 2.8), celulares, exteriores y otros idiomas. Por eso los resultados NO se pueden presentar como prueba de que sirve a personas sin voz.
+2.2 Variables
+2.3 Participantes y tamaño de la muestra
 Meta: 12 voluntarios adultos (18 años o más) que hablen español, sin pacientes. Se buscan personas con rasgos distintos (labios, barba, lentes) para no medir solo a gente parecida.
 Por qué 12: con una desviación típica entre personas de unos 10 puntos (SUPUESTO que el piloto debe confirmar), el intervalo del 95 % de la media mide cerca de ±6 puntos. Menos de 10 personas no deja estimar bien la variación entre personas.
 Criterios de exclusión: participaron en el diseño o los ajustes del sistema; no pueden mover los labios con normalidad; no firman el consentimiento.
 Reclutamiento: invitación voluntaria, sin pago ni calificación a cambio. Quien no quiera participar no pierde nada.
-3.4 Materiales e instrumentos
-3.5 Vocabulario (propuesta de 20 palabras)
+2.4 Materiales e instrumentos
+2.5 Vocabulario (propuesta de 20 palabras)
 sí, no, me, mal, bien, duele, ayuda, agua, baño, comer, dormir, doctor, medicina, cabeza, pecho, pierna, frío, calor, respirar, gracias.
 Se eligieron a propósito siete palabras que empiezan con labios cerrados (me, mal, medicina, bien, baño, pecho, pierna), porque en los labios se parecen entre sí. Eso permite medir las confusiones esperadas y no solo el promedio.
-3.6 Procedimiento paso a paso
+2.6 Procedimiento paso a paso
 1. Antes de empezar: se congela y etiqueta la versión del sistema; se registran las metas (H1 y H2) y las reglas de decisión con fecha en la bitácora; se aprueba el plan con el asesor.
 2. Recepción: se explica el estudio en lenguaje simple, se resuelven dudas y se firma el consentimiento. Se asigna un código (P01 a P12).
 3. Preparación: se sienta al participante frente a la pantalla a 50–60 cm; se mide la luz; se revisa que el sistema vea la cara completa.
@@ -52,15 +50,15 @@ Se eligieron a propósito siete palabras que empiezan con labios cerrados (me, m
 9. Sesión de seguimiento (solo 4 participantes, 24 horas o más después): 5 repeticiones por palabra más, para ver si el sistema resiste el cambio de día.
 10. Tras cada sesión: se exportan los datos, se verifican los archivos y se anotan las tomas rechazadas.
 Duración estimada: 20–25 minutos por persona (ESTIMACIÓN: se ajusta con el piloto humano).
-3.7 Formato de los datos
+2.7 Formato de los datos
 Qué se guarda por toma: 76 puntos de los labios y la boca (x, y) y 25 gestos de la cara por cada cuadro, es decir 177 valores por cuadro. El sistema remuestrea cada toma a 24 cuadros.
 NO se guarda video ni imágenes de la cara en el estudio: solo números.
 Archivo por participante: JSON con campos código, palabra, repetición, bloque, sesión, versión del sistema, condiciones (lux, distancia) y la matriz de 24 × 177. Una tabla CSV resume cada toma (código, palabra, bloque, detectada sí/no).
 Los datos del estudio se guardan aparte de la memoria de videos del programador. Esa memoria está diseñada para no borrar nada; los datos de los participantes sí deben poder borrarse si alguien se retira.
 Los archivos llevan fecha en el nombre y se respaldan en dos lugares.
-3.8 Análisis
+2.8 Análisis
 Los parámetros del sistema NO se ajustan con los datos de prueba: solo con el piloto y con los videos del programador. Se informa también el porcentaje de tomas que el sistema no detecta como habla.
-3.9 Seguridad y ética
+2.9 Seguridad y ética
 Alcance de seguridad: el estudio no usa dispositivos médicos ni procedimientos en el cuerpo. Solo una computadora y una cámara web. Sesiones de 25 minutos como máximo, con descanso; quien se canse puede parar.
 Consentimiento informado por escrito (qué se hace, qué se guarda, para qué, riesgos mínimos, derecho a retirarse). Solo mayores de 18 años. Si alguna vez participan menores, se necesita permiso de su tutor y de la escuela.
 Datos personales: la cara es un dato personal sensible. Por eso solo se guardan números de puntos, sin video; el código reemplaza el nombre; la tabla de códigos se guarda aparte. La ley mexicana de protección de datos personales en posesión de particulares aplica: se revisará el texto vigente con el asesor.
@@ -69,8 +67,8 @@ Sin pacientes: la primera fase usa personas sanas. Probar con pacientes requerir
 Honestidad del alcance: Voz Propia NO es un dispositivo médico y no sustituye la comunicación con personal de salud. Los resultados se reportan sin exagerar, incluidos los negativos.
 Uso de IA: se declara en el reporte que Claude Code escribió y revisó código y que la lectura de puntos usa MediaPipe (ya redactado en TRANSPARENCIA-IA.md).
 Antes de empezar: el asesor revisa y firma el plan. Pendiente: confirmar con el asesor si la escuela exige un comité o aviso de privacidad.
-3.10 Amenazas a la validez y cómo se reducen
-3.11 Prueba piloto
+2.10 Amenazas a la validez y cómo se reducen
+2.11 Prueba piloto
 Piloto técnico realizado (ya hecho, SIN participantes humanos nuevos):
 Qué datos: 163 videos reales del programador (una sola persona, 5 palabras) y un simulador de bocas con distintos tamaños de movimiento y de ruido.
 Qué se midió y encontró: (a) el detector de «hay habla» de la versión anterior solo reconocía como habla 52 % de las tomas de tamaño normal y 4 % de las de la mitad de tamaño; el detector nuevo (relación señal/ruido) detecta 98 %, 96 % y 87 % con movimientos de tamaño completo, la mitad y un cuarto, con 1 % o menos de falsos positivos. (b) Un parámetro de escala de amplitud (AMP_POWER) pasó de 0.7 a 0.85 y mejoró la exactitud simulada, con movimientos a 1, 1/2, 1/3 y 1/4 del tamaño normal, de 63/57/50/36 % a 65/61/59/51 %. (c) Con bocas simuladas de personas nuevas, la exactitud pasó de unos 75 % a unos 90 % (top-3: 98.8 %).
@@ -78,10 +76,10 @@ Cambios que causó: se cambió el detector, se bajaron las puertas del decodific
 Límite importante: son resultados con un solo sujeto real y con simulación. NO demuestran nada sobre otras personas. Por eso el estudio principal sigue siendo necesario.
 Piloto humano pendiente (obligatorio antes del estudio principal):
 Con 3 personas que NO entrarán al estudio (para no contaminar la prueba).
-Objetivos: medir tiempo real de sesión; ver cuántas tomas se rechazan; confirmar la desviación típica entre personas usada en 3.3; detectar instrucciones confusas.
+Objetivos: medir tiempo real de sesión; ver cuántas tomas se rechazan; confirmar la desviación típica entre personas usada en 2.3; detectar instrucciones confusas.
 Criterio de paso: si más de 20 % de las tomas se rechazan o la sesión dura más de 30 minutos, se corrige el protocolo y se repite con otras 2 personas.
 Se reporta el piloto aparte, con sus números, aunque salgan malos.
-3.12 Cronograma (en semanas desde el inicio del estudio)
+2.12 Cronograma (en semanas desde el inicio del estudio)
 
 [TABLES]
 Tipo | Variable | Cómo se maneja
@@ -96,7 +94,7 @@ Software | Voz Propia, versión congelada y etiquetada antes de empezar (la del 
 Cámara y equipo | Una sola computadora con cámara web de 720p | Modelo, navegador y versión
 Iluminación | Luz de interior, sin ventana detrás del participante | Lux con una app medidora (medición aproximada)
 Distancia | Cinta métrica; cara a 50–60 cm de la pantalla | Distancia por sesión
-Hoja de consentimiento | Firmada antes de grabar (ver 3.9) | Código del participante
+Hoja de consentimiento | Firmada antes de grabar (ver 2.9) | Código del participante
 Hoja de datos del participante | Rango de edad, barba, lentes, variante del español | Solo con código, nunca con nombre
 Bitácora | Fecha, hora, incidentes, tomas rechazadas | Se archiva con fecha
 Scripts de análisis | Código que calcula exactitud, intervalos y matriz de confusión; semilla fija | Se guardan en el repositorio
