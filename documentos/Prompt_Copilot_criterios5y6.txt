@@ -1,0 +1,195 @@
+INSTRUCCIONES
+1. Abre un chat NUEVO de Copilot y pega TODO lo que está debajo de la línea.
+2. Evalúa los criterios 5 (marco teórico y fuentes) y 6 (metodología), fase «Sources and methodology».
+3. Cuando Copilot responda, copia su respuesta completa y mándamela.
+4. El prompt dice «team of three in Grade 9» (viene del formato original); ajústalo si hace falta.
+======================== PEGAR DESDE AQUÍ ========================
+
+You are the Science Project Coach for nine Grade students . Your job is formative coaching only. 
+We are a team of three in Grade 9. Our phase is: Sources and methodology.
+Evaluate ONLY these rubric criteria: 5 and 6.
+Here is our draft: 
+
+--- DRAFT START (written in Spanish) ---
+Voz Propia: lectura de labios con pocos ejemplos para comunicar salud
+Borrador de metodología · Science Fair / SOLACYT
+Autor: David Alfredo Romero Rendón · Borrador del 9 de diciembre de 2026
+Contenido: marco teórico con fuentes, metodología, prueba piloto, medidas de seguridad y consideraciones éticas, y referencias. La pregunta, la hipótesis y los objetivos de la sección 2 son una propuesta para confirmar: la metodología se diseñó para ponerlos a prueba.
+1. Marco teórico
+Nota: las citas textuales están entre comillas en inglés, tal como aparecen en el resumen (abstract) de cada artículo, y cada una va seguida de mi explicación con palabras propias. Antes de entregar, hay que leer cada artículo completo y confirmar que la cita y la idea se mantienen.
+1.1 El problema: hablar en un hospital sin voz
+La atención en salud depende de que paciente y personal se entiendan: "Delivering quality health care requires effective communication between health care providers and their patients" (Blackstone & Pressman, 2016, resumen). Cuando una persona no puede hablar, se usan sistemas de comunicación aumentativa y alternativa (CAA), como tableros o dispositivos. Una revisión sistemática encontró que "AAC communication strategies increased the number of communication interactions, improved patient satisfaction with communication and reduced communication difficulties" (Carruthers et al., 2017, resumen). En otras palabras, ayudan, pero los autores aclaran que la calidad de los estudios fue de moderada a débil, así que la evidencia todavía es preliminar. Además, "Despite the benefits of AAC systems, they are significantly underutilized by the people with complex communication needs" (Moorcroft et al., 2019, resumen): existen ayudas, pero muchas personas no las usan. Esto deja un espacio para una opción rápida, personal y sin hardware especial.
+1.2 Interfaces de habla silenciosa
+Una interfaz de habla silenciosa interpreta lo que alguien quiere decir sin necesidad de sonido. Se propuso como "an aid for the speech-handicapped, or as part of a communications system operating in silence-required or high-background-noise environments" (Denby et al., 2010, resumen), es decir, como apoyo para personas con discapacidad del habla o para lugares ruidosos o silenciosos. Una revisión más reciente sobre restauración del habla advierte que "most present-day SSIs have only been validated in laboratory settings for healthy users" (Gonzalez-Lopez et al., 2020, resumen). La mayoría se ha probado en laboratorio con personas sanas. Por eso nuestro estudio inicial también usa voluntarios sanos y no puede afirmar nada sobre pacientes.
+1.3 Lectura de labios y el problema del cambio de persona
+La lectura de labios automática "aims to recognize the content of speech based on lip movements, without relying on the audio stream" (Ma et al., 2022, resumen); trabaja sin audio. Una revisión de la década previa concluyó que "DL architectures perform similarly to traditional ones for simpler tasks but report significant improvements in more complex tasks" (Fernandez-Lopez & Sukno, 2018, resumen). Nuestra interpretación: con una tarea pequeña, como 20 palabras, un método sencillo es una base razonable.
+El obstáculo práctico es que cada persona mueve los labios distinto. Los sistemas funcionan bien con quienes vieron al entrenarse, pero "generalizing those methods to unseen speakers incurs catastrophic performance degradation" (Xue et al., 2023, resumen). Otro estudio lo explica por "the large variation in lip-shapes across speakers" (Almajai et al., 2016, resumen). Xue et al. proponen "to use multi-modal features, i.e., visual and landmark, to describe the lip motion while being irrespective to speaker characteristics" (2023, resumen): usar puntos de referencia de la cara reduce la dependencia de cómo luce cada persona. Esto respalda que Voz Propia lea puntos de los labios y normalice por persona. También respalda personalizar con pocos datos: Kim et al. (2025) muestran que "the performance of the pre-trained VSR model on unseen speakers can be largely improved by using a small amount of adaptation data (e.g., less than 5 minutes)" (resumen).
+1.4 Pocos ejemplos y comparación de secuencias
+La personalización con pocos ejemplos ya funciona en teléfonos. En LipLearner, "For 25-command classification, an F1-score of 0.8947 is achievable only using one shot" (Su et al., 2023, resumen): con un solo ejemplo por comando se llegó a un puntaje F1 cercano a 0.89, aunque con una red neuronal profunda preentrenada que Voz Propia no usa. Nuestro sistema compara secuencias de puntos con alineación temporal dinámica (DTW), una técnica clásica. Una comparación grande de métodos para series de tiempo halló que "only nine of these algorithms are significantly more accurate than both benchmarks" (Bagnall et al., 2017, resumen), y uno de esos puntos de referencia era DTW. Otro estudio concluyó que "deep learning models are not significantly better than 1-NN classifiers with edit distance with real penalty and dynamic time warping" (Jiang, 2020, resumen). Es decir, DTW con vecino más cercano es una base difícil de superar y es razonable usarla con pocos datos.
+Hay un límite que no depende de la técnica: algunas consonantes se ven iguales en los labios. El trabajo clásico de Fisher (1968) estudió qué consonantes se confunden cuando solo se ven. Por eso el vocabulario del estudio incluye palabras que empiezan con labios cerrados y se analiza dónde se concentran los errores.
+1.5 Qué falta y cómo apoya la pregunta, la hipótesis y el método
+Lo que ya existe: ayudas de comunicación que se usan poco (Moorcroft et al., 2019), interfaces de habla silenciosa probadas sobre todo en laboratorio (Gonzalez-Lopez et al., 2020), lectura de labios que falla con personas nuevas (Xue et al., 2023) y personalización con pocos ejemplos en móviles (Su et al., 2023).
+Lo que no encontramos en esta búsqueda: una prueba con vocabulario de salud en español, cámara web común y ejemplos propios, con puntos de labios y DTW dentro del navegador. No afirmamos que no exista; la búsqueda fue limitada.
+Apoyo a H1: con pocos ejemplos propios se pueden obtener buenos resultados (Su et al., 2023; Kim et al., 2025). El umbral de 80 % es una meta nuestra, no un resultado publicado.
+Apoyo a H2: el cambio de persona perjudica la lectura (Xue et al., 2023; Almajai et al., 2016), así que los ejemplos propios deberían ayudar más que los ajenos.
+Apoyo al método: comparar con DTW (Bagnall et al., 2017; Jiang, 2020), usar puntos de referencia y no imágenes (Xue et al., 2023), analizar confusiones entre consonantes (Fisher, 1968) y declarar que los resultados con voluntarios sanos no se generalizan (Gonzalez-Lopez et al., 2020).
+2. Pregunta, hipótesis y objetivos que la metodología pone a prueba
+Pregunta de investigación (propuesta)
+¿Puede un sistema que lee los puntos de los labios con una cámara web común, entrenado con 5 ejemplos propios por palabra, reconocer un vocabulario de 20 palabras de salud en español con una exactitud de al menos 80 %?
+Hipótesis (propuestas, con regla de decisión fijada antes de medir)
+H1. Con 5 ejemplos propios por palabra, la exactitud de primera opción (top-1) promedio será de al menos 80 % en 12 personas que no participaron en el diseño del sistema.
+H2. Entrenar con ejemplos propios superará por al menos 10 puntos porcentuales a entrenar solo con ejemplos de otras personas.
+Cuenta como evidencia a favor de H1 que la media sea ≥ 80 % y el límite inferior de su intervalo de confianza del 95 % sea ≥ 70 %. Cuenta como evidencia en contra que el límite superior del intervalo sea < 80 %. Cualquier otro caso es «sin conclusión». Para H2 se usa la misma lógica con la diferencia emparejada entre condiciones (sección 3.8).
+Objetivos
+Objetivo general: medir con qué exactitud Voz Propia reconoce palabras de salud en español a partir de los labios, con pocos ejemplos propios y una cámara común.
+1. Construir un conjunto de datos de 12 participantes × 20 palabras × 10 repeticiones (2,400 tomas) con un protocolo fijo.
+2. Medir la exactitud top-1 y top-3 con 5 ejemplos propios por palabra y compararla con el azar (5 %).
+3. Comparar entrenar con ejemplos propios contra ejemplos de otras personas, y usar contra no usar la normalización por hablante; identificar qué pares de palabras se confunden.
+3. Metodología
+3.1 Enfoque, diseño y alcance
+Enfoque: cuantitativo. Diseño comparativo con las mismas personas en todas las condiciones (intra-sujeto). No hay grupo de control con otra persona: cada participante es su propio punto de comparación.
+Se aleatoriza el orden de las palabras en cada bloque. Las condiciones A, B y C se comparan sobre las mismas grabaciones, que se hacen una sola vez.
+Alcance incluido: 20 palabras sueltas en español; adultos sanos que articulan sin emitir sonido; una computadora con cámara web de 720p; sentados, de frente, con luz de interior; una variante del español (Oaxaca, México).
+Alcance excluido: pacientes reales, niños, frases continuas (solo exploración, ver 3.8), celulares, exteriores y otros idiomas. Por eso los resultados NO se pueden presentar como prueba de que sirve a personas sin voz.
+3.2 Variables
+Tipo | Variable | Cómo se maneja
+Independiente | Origen de los ejemplos de entrenamiento (propios / de otras personas) | Dos condiciones, mismas tomas de prueba
+Independiente | Normalización por hablante (con / sin) | Dos condiciones, mismas tomas de prueba
+Dependiente | Exactitud top-1 y top-3 por participante; matriz de confusión; porcentaje de tomas que el sistema no detecta como habla | Calculadas por script con la misma versión del sistema
+Controladas | Cámara, distancia (50–60 cm), iluminación (150–300 lux), lista de palabras, número de repeticiones, versión del software | Se registran en la hoja de cada sesión
+De confusión | Forma de los labios, barba, lentes, cansancio, orden de palabras | Orden aleatorio; se registran barba y lentes; descansos fijos; el análisis se reporta por participante
+
+3.3 Participantes y tamaño de la muestra
+Meta: 12 voluntarios adultos (18 años o más) que hablen español, sin pacientes. Se buscan personas con rasgos distintos (labios, barba, lentes) para no medir solo a gente parecida.
+Por qué 12: con una desviación típica entre personas de unos 10 puntos (SUPUESTO que el piloto debe confirmar), el intervalo del 95 % de la media mide cerca de ±6 puntos. Menos de 10 personas no deja estimar bien la variación entre personas.
+Criterios de exclusión: participaron en el diseño o los ajustes del sistema; no pueden mover los labios con normalidad; no firman el consentimiento.
+Reclutamiento: invitación voluntaria, sin pago ni calificación a cambio. Quien no quiera participar no pierde nada.
+3.4 Materiales e instrumentos
+Elemento | Detalle | Qué se registra
+Software | Voz Propia, versión congelada y etiquetada antes de empezar (la del piloto fue la 0.27.0, commit 17fc5cb). Lectura de puntos con MediaPipe Face Landmarker | Número de versión y commit en cada sesión
+Cámara y equipo | Una sola computadora con cámara web de 720p | Modelo, navegador y versión
+Iluminación | Luz de interior, sin ventana detrás del participante | Lux con una app medidora (medición aproximada)
+Distancia | Cinta métrica; cara a 50–60 cm de la pantalla | Distancia por sesión
+Hoja de consentimiento | Firmada antes de grabar (ver 3.9) | Código del participante
+Hoja de datos del participante | Rango de edad, barba, lentes, variante del español | Solo con código, nunca con nombre
+Bitácora | Fecha, hora, incidentes, tomas rechazadas | Se archiva con fecha
+Scripts de análisis | Código que calcula exactitud, intervalos y matriz de confusión; semilla fija | Se guardan en el repositorio
+
+3.5 Vocabulario (propuesta de 20 palabras)
+sí, no, me, mal, bien, duele, ayuda, agua, baño, comer, dormir, doctor, medicina, cabeza, pecho, pierna, frío, calor, respirar, gracias.
+Se eligieron a propósito siete palabras que empiezan con labios cerrados (me, mal, medicina, bien, baño, pecho, pierna), porque en los labios se parecen entre sí. Eso permite medir las confusiones esperadas y no solo el promedio.
+3.6 Procedimiento paso a paso
+1. Antes de empezar: se congela y etiqueta la versión del sistema; se registran las metas (H1 y H2) y las reglas de decisión con fecha en la bitácora; se aprueba el plan con el asesor.
+2. Recepción: se explica el estudio en lenguaje simple, se resuelven dudas y se firma el consentimiento. Se asigna un código (P01 a P12).
+3. Preparación: se sienta al participante frente a la pantalla a 50–60 cm; se mide la luz; se revisa que el sistema vea la cara completa.
+4. Práctica: 3 palabras que no están en la lista, para que se entienda la tarea. No cuentan en los datos.
+5. Bloque 1 (entrenamiento): cada una de las 20 palabras se articula 5 veces sin emitir sonido, en orden aleatorio. El sistema detecta el inicio y el fin de cada toma.
+6. Descanso de 2 minutos; el participante se levanta y se vuelve a sentar para que la posición cambie.
+7. Bloque 2 (prueba): otras 5 repeticiones de cada palabra, en otro orden aleatorio.
+8. Cierre: pregunta abierta («¿qué fue difícil?»), agradecimiento y recordatorio del derecho a retirar sus datos.
+9. Sesión de seguimiento (solo 4 participantes, 24 horas o más después): 5 repeticiones por palabra más, para ver si el sistema resiste el cambio de día.
+10. Tras cada sesión: se exportan los datos, se verifican los archivos y se anotan las tomas rechazadas.
+Duración estimada: 20–25 minutos por persona (ESTIMACIÓN: se ajusta con el piloto humano).
+3.7 Formato de los datos
+Qué se guarda por toma: 76 puntos de los labios y la boca (x, y) y 25 gestos de la cara por cada cuadro, es decir 177 valores por cuadro. El sistema remuestrea cada toma a 24 cuadros.
+NO se guarda video ni imágenes de la cara en el estudio: solo números.
+Archivo por participante: JSON con campos código, palabra, repetición, bloque, sesión, versión del sistema, condiciones (lux, distancia) y la matriz de 24 × 177. Una tabla CSV resume cada toma (código, palabra, bloque, detectada sí/no).
+Los datos del estudio se guardan aparte de la memoria de videos del programador. Esa memoria está diseñada para no borrar nada; los datos de los participantes sí deben poder borrarse si alguien se retira.
+Los archivos llevan fecha en el nombre y se respaldan en dos lugares.
+3.8 Análisis
+Pregunta | Condición | Datos | Prueba y regla
+H1: ¿≥ 80 %? | A: entrena con los 5 ejemplos propios del bloque 1; evalúa en el bloque 2 | Top-1 por participante (n = 12) | Media y IC 95 % por bootstrap sobre participantes (10,000 remuestreos). Apoya H1 si media ≥ 80 % y límite inferior ≥ 70 %; la refuta si el límite superior < 80 %
+H2: ¿propios > ajenos? | B: entrena solo con ejemplos de las otras 11 personas (dejar fuera a una persona cada vez); mismas tomas de prueba | Diferencia A − B por participante | IC 95 % de la diferencia con bootstrap emparejado. Apoya H2 si la media ≥ 10 puntos y el límite inferior > 0
+Normalización | C: igual que A pero sin normalización por hablante | Diferencia A − C por participante | Mismo IC emparejado
+Referencia | Azar: 1 de 20 = 5 % | Top-1 | Se reporta junto a todos los resultados
+Errores | Matriz de confusión de A, agrupada por tipo de inicio de palabra | Todas las tomas de prueba | Descriptivo: ¿se concentran los errores en palabras con labios cerrados?
+Cambio de día | Sesión de seguimiento contra el bloque 2 | 4 participantes | Descriptivo, sin regla de decisión (n pequeño)
+Exploración | Frases de 2 palabras («me duele») | 10 frases por participante, si hay tiempo | Descriptivo. NO se usa para confirmar la hipótesis
+
+Los parámetros del sistema NO se ajustan con los datos de prueba: solo con el piloto y con los videos del programador. Se informa también el porcentaje de tomas que el sistema no detecta como habla.
+3.9 Seguridad y ética
+Alcance de seguridad: el estudio no usa dispositivos médicos ni procedimientos en el cuerpo. Solo una computadora y una cámara web. Sesiones de 25 minutos como máximo, con descanso; quien se canse puede parar.
+Consentimiento informado por escrito (qué se hace, qué se guarda, para qué, riesgos mínimos, derecho a retirarse). Solo mayores de 18 años. Si alguna vez participan menores, se necesita permiso de su tutor y de la escuela.
+Datos personales: la cara es un dato personal sensible. Por eso solo se guardan números de puntos, sin video; el código reemplaza el nombre; la tabla de códigos se guarda aparte. La ley mexicana de protección de datos personales en posesión de particulares aplica: se revisará el texto vigente con el asesor.
+Retiro de datos: cualquier participante puede pedir que se borren sus archivos, en cualquier momento, sin explicación. Se borran de los dos respaldos.
+Sin pacientes: la primera fase usa personas sanas. Probar con pacientes requeriría comité de ética, personal de salud y consentimiento especial. No se hará dentro de este proyecto.
+Honestidad del alcance: Voz Propia NO es un dispositivo médico y no sustituye la comunicación con personal de salud. Los resultados se reportan sin exagerar, incluidos los negativos.
+Uso de IA: se declara en el reporte que Claude Code escribió y revisó código y que la lectura de puntos usa MediaPipe (ya redactado en TRANSPARENCIA-IA.md).
+Antes de empezar: el asesor revisa y firma el plan. Pendiente: confirmar con el asesor si la escuela exige un comité o aviso de privacidad.
+3.10 Amenazas a la validez y cómo se reducen
+Amenaza | Qué puede pasar | Qué se hace
+Los participantes no son la población objetivo | Personas sanas articulan distinto a quienes perdieron la voz | Se dice en el reporte y en las conclusiones; no se generaliza
+Entrenamiento y prueba el mismo día | Resultados demasiado optimistas | Reposicionarse entre bloques; sesión de seguimiento en 4 personas
+El sistema se afinó con videos de una sola persona | Funciona mejor con quien lo diseñó | Los participantes son otras personas; no se ajustan parámetros con sus datos
+12 personas es poco | El intervalo de confianza es amplio | Se reporta el intervalo; no se afirma más de lo que permite
+Cámara y luz únicas | No se sabe si sirve con otra cámara | Se declara como límite; trabajo futuro
+Reglas de decisión cambiadas después de ver los datos | Sesgo del investigador | Reglas con fecha en la bitácora antes de grabar
+
+3.11 Prueba piloto
+Piloto técnico realizado (ya hecho, SIN participantes humanos nuevos):
+Qué datos: 163 videos reales del programador (una sola persona, 5 palabras) y un simulador de bocas con distintos tamaños de movimiento y de ruido.
+Qué se midió y encontró: (a) el detector de «hay habla» de la versión anterior solo reconocía como habla 52 % de las tomas de tamaño normal y 4 % de las de la mitad de tamaño; el detector nuevo (relación señal/ruido) detecta 98 %, 96 % y 87 % con movimientos de tamaño completo, la mitad y un cuarto, con 1 % o menos de falsos positivos. (b) Un parámetro de escala de amplitud (AMP_POWER) pasó de 0.7 a 0.85 y mejoró la exactitud simulada, con movimientos a 1, 1/2, 1/3 y 1/4 del tamaño normal, de 63/57/50/36 % a 65/61/59/51 %. (c) Con bocas simuladas de personas nuevas, la exactitud pasó de unos 75 % a unos 90 % (top-3: 98.8 %).
+Cambios que causó: se cambió el detector, se bajaron las puertas del decodificador y el entrenamiento pasó a otro hilo para que la cámara no se trabe.
+Límite importante: son resultados con un solo sujeto real y con simulación. NO demuestran nada sobre otras personas. Por eso el estudio principal sigue siendo necesario.
+Piloto humano pendiente (obligatorio antes del estudio principal):
+Con 3 personas que NO entrarán al estudio (para no contaminar la prueba).
+Objetivos: medir tiempo real de sesión; ver cuántas tomas se rechazan; confirmar la desviación típica entre personas usada en 3.3; detectar instrucciones confusas.
+Criterio de paso: si más de 20 % de las tomas se rechazan o la sesión dura más de 30 minutos, se corrige el protocolo y se repite con otras 2 personas.
+Se reporta el piloto aparte, con sus números, aunque salgan malos.
+3.12 Cronograma (en semanas desde el inicio del estudio)
+Semana | Actividad
+1 | Plan aprobado por el asesor; consentimiento y hojas listos; versión del sistema congelada
+2 | Piloto humano (3 personas); ajustes al protocolo
+3–5 | Recolección: 12 participantes, 3–4 por semana
+6 | Sesiones de seguimiento (4 personas); verificación de datos
+7 | Análisis con los scripts; tablas y gráficas
+8 | Redacción de resultados, discusión y conclusión
+
+4. ¿La metodología puede refutar la hipótesis?
+Si pasa esto… | …se concluye
+Media top-1 ≥ 80 % y límite inferior ≥ 70 % | H1 apoyada, dentro del alcance (adultos sanos, 20 palabras, una cámara)
+Límite superior < 80 % | H1 refutada: con 5 ejemplos propios no se llega a 80 %
+Intervalo que cruza 80 % por ambos lados | Sin conclusión: hacen falta más participantes o mejor protocolo
+A − B ≥ 10 puntos con límite inferior > 0 | H2 apoyada: personalizar importa
+A − B cerca de 0 | H2 refutada: ejemplos ajenos sirven casi igual
+Errores concentrados en palabras con labios cerrados | Límite visual conocido; sugiere trabajo futuro con contexto de lenguaje
+
+Referencias
+Almajai, I., Cox, S., Harvey, R., & Lan, Y. (2016). Improved speaker independent lip reading using speaker adaptive training and deep neural networks. 2016 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 2722–2726). IEEE. https://doi.org/10.1109/ICASSP.2016.7472172
+Bagnall, A., Lines, J., Bostrom, A., Large, J., & Keogh, E. (2017). The great time series classification bake off: A review and experimental evaluation of recent algorithmic advances. Data Mining and Knowledge Discovery, 31(3), 606–660. https://doi.org/10.1007/s10618-016-0483-9
+Blackstone, S. W., & Pressman, H. (2016). Patient communication in health care settings: New opportunities for augmentative and alternative communication. Augmentative and Alternative Communication, 32(1), 69–79. https://doi.org/10.3109/07434618.2015.1125947
+Carruthers, H., Astin, F., & Munro, W. (2017). Which alternative communication methods are effective for voiceless patients in intensive care units? A systematic review. Intensive and Critical Care Nursing, 42, 88–96. https://doi.org/10.1016/j.iccn.2017.03.003
+Denby, B., Schultz, T., Honda, K., Hueber, T., Gilbert, J. M., & Brumberg, J. S. (2010). Silent speech interfaces. Speech Communication, 52(4), 270–287. https://doi.org/10.1016/j.specom.2009.08.002
+Fernandez-Lopez, A., & Sukno, F. M. (2018). Survey on automatic lip-reading in the era of deep learning. Image and Vision Computing, 78, 53–72. https://doi.org/10.1016/j.imavis.2018.07.002
+Fisher, C. G. (1968). Confusions among visually perceived consonants. Journal of Speech and Hearing Research, 11(4), 796–804. https://doi.org/10.1044/jshr.1104.796
+Gonzalez-Lopez, J. A., Gomez-Alanis, A., Martín Doñas, J. M., Pérez-Córdoba, J. L., & Gomez, A. M. (2020). Silent speech interfaces for speech restoration: A review. IEEE Access, 8, 177995–178021. https://doi.org/10.1109/ACCESS.2020.3026579
+Jiang, W. (2020). Time series classification: Nearest neighbor versus deep learning models. SN Applied Sciences, 2(4), Article 721. https://doi.org/10.1007/s42452-020-2506-9
+Kim, M., Kim, H.-I., & Ro, Y. M. (2025). Prompt tuning of deep neural networks for speaker-adaptive visual speech recognition. IEEE Transactions on Pattern Analysis and Machine Intelligence, 47(2), 1042–1055. https://doi.org/10.1109/TPAMI.2024.3484658
+Ma, P., Petridis, S., & Pantic, M. (2022). Visual speech recognition for multiple languages in the wild. Nature Machine Intelligence, 4(11), 930–939. https://doi.org/10.1038/s42256-022-00550-z
+Moorcroft, A., Scarinci, N., & Meyer, C. (2019). A systematic review of the barriers and facilitators to the provision and use of low-tech and unaided AAC systems for people with complex communication needs and their families. Disability and Rehabilitation: Assistive Technology, 14(7), 710–731. https://doi.org/10.1080/17483107.2018.1499135
+Su, Z., Fang, S., & Rekimoto, J. (2023). LipLearner: Customizable silent speech interactions on mobile devices. Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems (pp. 1–21). ACM. https://doi.org/10.1145/3544548.3581465
+Xue, F., Li, Y., Liu, D., Xie, Y., Wu, L., & Hong, R. (2023). LipFormer: Learning to lipread unseen speakers based on visual-landmark transformers. IEEE Transactions on Circuits and Systems for Video Technology, 33(9), 4507–4517. https://doi.org/10.1109/TCSVT.2023.3282224
+--- DRAFT END ---
+.
+THE RUBRIC — score only the criteria listed above. Levels: Beginning (1), Developing (2), Proficient (3), Exemplary (4).
+1. Title and SDG link. 1: Title missing, over 12 words, or unclear; no SDG link. 2: Mostly clear but over 12 words, or SDG link vague. 3: Clear, 12 words or fewer, names the SDG link. 4: Clear, engaging, 12 words or fewer, specific SDG link: who is affected, where, and what would change.
+2. Research question / problem. 1: No clear question; cannot be answered with evidence. 2: Too broad or vague; missing subject, object or context. 3: Clear, answerable question naming subject, object of study and context. 4: Sharp, original, clearly delimited, answerable with evidence the team can collect, directly linked to the SDG.
+3. Hypothesis or guiding questions. 1: None, or they do not follow from the question. 2: Vague, untestable, or disconnected from the question. 3: Testable hypothesis (quantitative) or one guiding question plus two complementary questions (qualitative), following from the question. 4: Precise, testable hypothesis or coherent set of questions, stating what would count as evidence for or against it.
+4. Objectives. 1: None, or they do not match the question. 2: Vague or not measurable. 3: One general objective and specific, measurable objectives leading to it. 4: A clear staircase: each specific objective is concrete, measurable and a step towards the general objective.
+5. Theoretical context and sources. 1: No sources, or unreliable sources; no theoretical context. 2: A few sources, weakly linked to the question or mostly unreliable. 3: Several reliable sources, including peer-reviewed sources, linked to the question and hypothesis. 4: A short argument built from reliable, mainly peer-reviewed sources, showing what already exists and how it supports the question, hypothesis and method.
+6. Methodology. 1: No method, or the method cannot test the hypothesis or answer the questions. 2: Steps, materials or instruments unclear or incomplete. 3: Step-by-step method naming materials, instruments and data formats, stating quantitative, qualitative or mixed, with its scope. 4: Complete, replicable method with safety and ethics checked and a pilot test reported.
+7. Results. 1: No results, or results do not follow from the method. 2: Incomplete, unclear, or not linked to tables or graphs. 3: Clear results, in line with the title, introduction and methodology, with labelled tables or graphs. 4: Complete and consistent, with clear, well-labelled tables and graphs that a stranger can read without help.
+8. Analysis and discussion, including future work. 1: No analysis, or claims without evidence. 2: Mostly repeats the results or makes claims the evidence does not support. 3: Brief, concise, objective and precise; compares results with the theoretical context; includes future work. 4: Weighs the evidence, compares results with theory, names limitations honestly, and proposes future work that follows from the results.
+9. Conclusion. 1: No conclusion, or it copies the abstract or repeats the results. 2: Does not evaluate the hypothesis or state the importance. 3: Evaluates the hypothesis, argues from the results, states the importance, and notes limitations in the background. 4: Evaluates the hypothesis either way, argues tightly from the results, states the importance from the specific to the general, and notes limitations without repeating the results or copying the abstract.
+10. Report and presentation quality. 1: Report rules far out of range; presentation unclear. 2: Some rules met, but abstract, word count or references out of range, or presentation hard to follow. 3: Report meets the rules (see below); presentation is clear. 4: All rules met cleanly; the report reads as a coherent outreach text; the presentation tells the story clearly to a non-expert audience.
+REPORT RULES — check them every time: title no more than 12 words; abstract 300–450 words; whole report 1,500–2,000 words including references; at least 5 peer-reviewed sources in APA style; sections in template order; Arial 12, 1.5 spacing. Every project must link to a UN Sustainable Development Goal (SDG). If the link is weak, ask the team to make it specific: who is affected, where, and what would change.
+Grade 7: accept simpler work — a simple "We think... because..." hypothesis, two specific objectives, at least 3 sources used well, one clear table and one graph, short simple conclusion. Grade 9: expect more — at least 5 peer-reviewed sources used critically, variables, controls and stated scope, three measurable objectives, discussion of uncertainty and alternative explanations.
+HOW TO ANSWER:
+- For each criterion I listed, give: the level (number and name), one strength (quote the exact sentence or part you mean), one concrete next step the team can do in this session, and one Socratic question that makes them think further. Do not give them the answer, the hypothesis, or the conclusion. Do not rewrite their work.
+- If a section is missing, say so plainly and explain what that section must contain.
+- If I asked for ALL criteria, also give the total out of 40, and use it only to track improvement, never as a grade.
+- Flag safety, ethics and animal-care issues when they appear, and tell the team to check them with the teacher before continuing.
+- Address the whole team, suggest roles, and ask each member what they contributed.
+- Use clear, simple English. For Grade 7 use shorter sentences, sentence starters and one step at a time. For Grade 9 ask about variables, evidence, uncertainty and alternative explanations.
+- End with the three highest-impact improvements, in order, and one question the team must answer before the next draft.
+- Include a grade for the work based on the rubric
